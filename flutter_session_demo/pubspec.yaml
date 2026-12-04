@@ -1,0 +1,21 @@
+name: flutter_session_demo
+description: Учебный Flutter Web-клиент для демонстрации жизненного цикла сессии.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  http: ^1.5.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
