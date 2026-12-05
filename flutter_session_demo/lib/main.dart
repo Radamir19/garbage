@@ -1,6 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'api.dart' show Api;
 import 'session.dart';
 
 const ink = Color(0xff183c3a);
@@ -193,7 +194,7 @@ class _CabinetState extends State<Cabinet> {
         const SectionTitle('Условия демонстрации'),
         const SizedBox(height: 8),
         const Text(
-          'Изменения применяются на сервере к текущей сессии.',
+          'Кнопки меняют срок токена и возможность обновления текущей сессии.',
           style: TextStyle(color: muted),
         ),
         const SizedBox(height: 16),
@@ -284,7 +285,9 @@ class _CabinetState extends State<Cabinet> {
                                 ),
                               ),
                               const Text(
-                                'Локальный API',
+                                Api.usesEmbeddedApi
+                                    ? 'Встроенная заглушка'
+                                    : 'Локальный API',
                                 style: TextStyle(fontSize: 13, color: muted),
                               ),
                             ],
@@ -484,54 +487,59 @@ class Journal extends StatelessWidget {
           ),
         for (final e in entries) ...[
           const Divider(color: Color(0xff375853), height: 1),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 9),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 45,
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  decoration: BoxDecoration(
-                    color: e.status != null && e.status! < 300
-                        ? mint
-                        : const Color(0xfff8cebf),
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  child: Text(
-                    e.status?.toString() ?? '—',
-                    style: const TextStyle(
-                      color: ink,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+          Semantics(
+            container: true,
+            excludeSemantics: true,
+            label: '${e.status ?? '—'} ${e.method} ${e.path}. ${e.label}',
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 45,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    decoration: BoxDecoration(
+                      color: e.status != null && e.status! < 300
+                          ? mint
+                          : const Color(0xfff8cebf),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    child: Text(
+                      e.status?.toString() ?? '—',
+                      style: const TextStyle(
+                        color: ink,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${e.method}  ${e.path}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${e.method}  ${e.path}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
-                      Text(
-                        e.label,
-                        style: const TextStyle(
-                          color: Color(0xffc1d6ce),
-                          fontSize: 13,
+                        Text(
+                          e.label,
+                          style: const TextStyle(
+                            color: Color(0xffc1d6ce),
+                            fontSize: 13,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

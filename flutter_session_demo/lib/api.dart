@@ -1,16 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:http/http.dart' as http;
 
-class ApiReply {
-  const ApiReply(this.status, this.data);
-  final int status;
-  final Map<String, dynamic> data;
-}
+import 'session_api.dart';
+
+export 'session_api.dart' show ApiReply;
 
 class Api {
   static const _configuredOrigin = String.fromEnvironment('API_BASE_URL');
+  static const usesEmbeddedApi = kDebugMode && _configuredOrigin == '';
+  final _embedded = usesEmbeddedApi ? SessionApi() : null;
   final _client = http.Client();
 
   Future<ApiReply> send(
@@ -19,6 +20,9 @@ class Api {
     String? access,
     Map<String, String>? body,
   }) async {
+    if (_embedded case final local?) {
+      return local.handle(method, path, access: access, body: body ?? const {});
+    }
     final origin = _configuredOrigin.isEmpty
         ? Uri.base.origin
         : _configuredOrigin;
