@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Машинное обучение · Тренировка перед КР</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a48;--dim:#51647c;--p:#214bb7;--line:#dbe3eb;--bg:#f4f6fb;--teal:#086956}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit;accent-color:var(--p)}button{cursor:pointer;border:none;background:none;padding:0;text-align:left;color:inherit}button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{filter:brightness(.92)}button:focus-visible,summary:focus-visible{outline:3px solid #6397f7;outline-offset:3px}
+header{background:#152a49;color:white}header>div{max-width:1160px;margin:auto;padding:21px 24px;display:flex;align-items:center;gap:15px;justify-content:space-between}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.24px;display:flex;align-items:center;gap:15px}
+.brand b{color:#152a49;font-weight:800;letter-spacing:-.8px;font-size:19px;padding:3px 7px;background:#a6e5d7;border-radius:6px}
+header small{color:#c6d6ee;font-size:13px}
+#container{max-width:1160px;margin:32px auto;display:grid;grid-template-columns:284px 1fr;gap:30px;align-items:start;padding:0 24px}
+aside h2{color:#546883;letter-spacing:1.55px;font-size:11.5px;text-transform:uppercase;margin:8px 0 12px}
+.tab{padding:13px 10px 13px 12px;display:flex;width:100%;gap:12px;align-items:start;border-radius:10px;margin-bottom:5px;border:1px solid transparent}
+.tab i{flex:none;font-style:normal;width:27px;height:27px;line-height:27px;text-align:center;border-radius:7px;background:#e2e8f2;font-size:14px;font-weight:650}
+.tab span{font-size:15px;font-weight:630;line-height:1.4}.tab small{display:block;color:var(--dim);font-size:13px;font-weight:400;margin-top:3px}
+.tab:not(.on):hover{background:#e8edf7}
+.tab.on{background:white;border-color:#c3d6fd;color:#234cbb;box-shadow:0 3px 9px #20295708}.tab.on i{background:var(--p);color:white}.tab.done i{background:#d2f3e7;color:#006854}
+hr{border:0;border-top:1px solid var(--line);margin:16px 3px}
+.tip{font-size:13.6px;color:var(--dim);line-height:1.6;margin:18px 10px 12px}
+main{min-width:0}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 34px 26px;box-shadow:0 6px 20px #182f5505}
+.meta,.bottom{display:flex;align-items:center;gap:11px;justify-content:space-between}.meta{font-size:14px;color:var(--dim)}
+.meta b{color:var(--p)}.meta small{font-size:13px}
+.track{display:flex;gap:5px;margin:13px 0 24px}.tick{height:5px;background:#dfe6f2;border-radius:2px;flex:1}.tick.active{background:#4367c8}.tick.yes{background:#179876}.tick.no{background:#d86547}
+h1{font-size:clamp(20px,2.1vw,25px);letter-spacing:-.45px;line-height:1.34;margin:0 0 22px;font-weight:650}
+p{margin:0}p+p{margin-top:8px}
+#choices{display:grid;gap:10px;margin:8px 0 18px}
+.opt{display:flex;align-items:center;width:100%;border:1.5px solid #d5dfeb;border-radius:10px;gap:14px;padding:11px 15px;min-height:56px;line-height:1.4;font-weight:500;overflow-wrap:anywhere}
+.opt i{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;background:#f0f3f8;color:#4a607d;font:600 14px Arial,sans-serif;border-radius:7px}
+.opt:disabled{opacity:1}.opt:not(:disabled):hover,.chosen{background:#f0f5ff;border-color:#7398ee}
+.chosen i{color:#fff;background:var(--p)}
+.right{border-color:#5aae95;background:#ecfaf5;color:#065341}.right i{background:#13745b;color:white}
+.wrong{border-color:#e48769;background:#fff3ec;color:#89331e}.wrong i{background:#a4452f;color:white}
+.link{font-size:14px;color:var(--p);font-weight:550;padding:4px 0}
+a{color:inherit}.quiet{font-size:13px;color:var(--dim);line-height:1.55}.doubt{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:14px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:5px;background:var(--p);color:white;padding:11px 20px;font-size:15px;font-weight:600;border-radius:9px}
+.ghost{color:var(--p);background:#ebf1ff}
+.bottom{margin-top:20px;flex-wrap:wrap}
+.feedback{background:#eaf8f3;color:#0b5544;border-radius:10px;padding:16px 18px;margin:16px 0 5px;font-size:15.5px}
+.feedback.bad{background:#fff3eb;color:#79351f}.feedback.hint{background:#edf3ff;color:#214375}
+.feedback b{display:block;margin-bottom:4px}
+details{margin-top:14px;font-size:15px;border:1px solid var(--line);border-radius:11px;background:white;padding:15px 19px}
+summary{cursor:pointer;font-weight:600;line-height:1.4}details[open] summary{margin-bottom:13px}
+small,p,button{overflow-wrap:anywhere}
+.big{font-size:36px;font-weight:700;color:var(--teal);letter-spacing:-1px;margin:10px 0}
+.review{margin-top:10px;border-top:1px solid var(--line);padding:14px 0 4px;font-size:15px;line-height:1.52}
+.review h3{margin:4px 0 9px;font-size:16px;line-height:1.4}
+.result{font-weight:bold;font-size:13px;color:var(--teal)}.badtext{color:#a44925}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:13px 0}
+.score{text-align:center;border-radius:7px;background:#edf3fa;padding:7px 0;color:var(--dim)}.score strong{display:block}
+.score.pos{background:#dff4e9;color:#005542}.score.falsep{background:#ffead8;color:#9f371b}
+input[type=range]{width:100%;margin:12px 0 6px}
+.out{font-size:15px;padding:10px 13px;line-height:1.6;background:#f3f6fa;border-radius:6px}
+select{display:none}
+footer{padding:14px 0;font-size:12px;color:#57708a}
+@media(max-width:850px){
+#container{margin:14px auto;grid-template-columns:1fr;padding:0 15px;gap:14px}
+aside{display:none}select{display:block;border:1px solid #c8d6ea;color:#193e8d;width:100%;font-size:15px;font-weight:600;min-width:0;max-width:100%;padding:12px;border-radius:9px;background:white}
+header>div{padding:14px 16px}.brand{font-size:16px;gap:9px}header small{display:none}.panel{padding:20px 17px;border-radius:12px}
+.opt{padding:10px;gap:10px}.meta{font-size:13px}.tick{height:4px}.track{margin:11px 0 17px}
+.btn{font-size:14px;padding:11px 14px}.doubt,.link{font-size:13px}.bottom{gap:7px}.score{font-size:14px}
+}
+</style></head>
+<body><header><div><div class="brand"><b>ML</b> Тренировка перед КР</div><small>11 тем　 /　40 вопросов　 /　2 ч 15 мин</small></div></header>
+<div id="container"><aside><h2>План на вечер</h2><nav></nav>
+<p class="tip">На тренировке выбери ответ и прочитай разбор. Если угадал или сомневался, отметь вопрос. В конце можно пройти его ещё раз.</p>
+<p class="tip">Пробный тест повторяет страницу 5 конспекта. Ответы появятся в конце. Баллы за тренировку не переводятся в оценку за КР.</p></aside>
+<select aria-label="Выбрать раздел"></select>
+<main><article class="panel" id="card"></article>
+<details id="sim"><summary>Как порог меняет precision и recall</summary>
+<p>Шесть писем. Под каждой оценкой указан настоящий класс. Спам обозначен плюсом. Прогноз равен 1 при оценке не ниже порога.</p>
+<div class="scale" id="scores"></div>
+<label>Порог <strong id="th"></strong><input type="range" min="0" max="100" step="5" value="60" aria-label="Порог классификации"></label>
+<div class="out" id="measures"></div>
+<p class="quiet" style="margin-top:10px">Переведи порог с 0,60 на 0,40. Сначала добавится ложная тревога, затем верная находка. На этом примере видно, почему precision при снижении порога может и падать, и расти.</p></details>
+<details><summary>Как распределить 2 часа 15 минут</summary>
+<p><b>Четыре блока по 25 минут.</b> Прочитай нужную часть конспекта, реши вопросы без подсказок и вернись к ошибкам. На одну трудную формулу трать до трёх минут.</p>
+<p><b>20 минут.</b> Пройди пробный тест без конспекта. Здесь у каждого вопроса один правильный ответ. Правила преподавателя могут отличаться.</p>
+<p><b>15 минут.</b> Повтори ошибки и догадки. Ответь своими словами, чем неверны остальные варианты. Утром просмотри страницу 28 исходной методички.</p></details>
+<footer id="save"></footer></main></div>
+<script>
+const bank={"practice": [{"t": 1, "q": "Из 20 настоящих спам-писем фильтр нашёл 15. Всего он отправил в спам 25 писем. Чему равны precision и recall в таком порядке?", "a": ["0,75 и 0,60", "0,60 и 0,75", "0,60 и 0,80", "0,75 и 0,80"], "ok": 1, "why": "Верно найденных писем 15. Для precision делим на все тревоги, 15/25 = 0,60. Для recall делим на весь настоящий спам, 15/20 = 0,75.", "hint": "Первый знаменатель определяется ответами модели, второй — настоящими метками.", "id": 0}, {"t": 1, "q": "В матрице ошибок TP = 12, FP = 6, FN = 2, TN = 20. Чему равна F₁ для класса 1? Округли до сотых.", "a": ["0,67", "0,80", "0,75", "0,86"], "ok": 2, "why": "F₁ = 2TP / (2TP + FP + FN) = 24 / (24 + 6 + 2) = 0,75. Значение 0,80 получится, если посчитать accuracy.", "hint": "Для F₁ нужны верно найденные объекты класса 1 и оба вида ошибок.", "id": 1}, {"t": 1, "q": "Модель выдаёт класс 1, если оценка ≥ порога. Оценки оставили прежними, а порог снизили с 0,7 до 0,4. В выборке есть оба класса. Что можно утверждать наверняка?", "a": ["Recall и FPR не уменьшатся", "Precision обязательно уменьшится", "Recall обязательно вырастет", "ROC-AUC увеличится"], "ok": 0, "why": "Все прежние ответы «1» сохранятся, поэтому число верных находок и ложных тревог не уменьшится. Если ни одна оценка не попадает в диапазон 0,4 ≤ оценка < 0,7, ответы вообще не изменятся.", "hint": "Проверь, может ли объект с прежним ответом «1» получить ответ «0».", "id": 2}, {"t": 1, "q": "Оценки объектов класса 1 равны 0,8 и 0,3. В классе 0 оценки равны 0,9, 0,3 и 0,1. Чему равен ROC-AUC? Округли до сотых.", "a": ["0,50", "0,67", "0,75", "0,58"], "ok": 3, "why": "Оценка 0,8 выигрывает у двух отрицательных объектов, а 0,3 даёт одну победу и одну ничью. Всего 2 × 3 = 6 пар, поэтому ROC-AUC = (2 + 1 + 0,5) / 6 ≈ 0,58.", "hint": "Сравни каждую оценку класса 1 с каждой оценкой класса 0. Не пропусти пару с равными оценками.", "id": 3}, {"t": 1, "q": "Есть 5 классов разного размера. Сколько бинарных моделей нужно для One-vs-One и как усреднить F₁, чтобы каждый класс имел одинаковый вес?", "a": ["5 моделей и macro", "10 моделей и macro", "10 моделей и weighted", "5 моделей и micro"], "ok": 1, "why": "Каждой паре классов нужна одна модель, всего 5 × 4 / 2 = 10. Macro усредняет пять значений F₁ с одинаковым весом, а weighted учитывает численность классов.", "hint": "Пары А–Б и Б–А совпадают. Подумай, должно ли удвоение размера класса менять его вес в среднем.", "id": 4}, {"t": 1, "q": "Доля класса 1 равна 3%. Каков базовый уровень precision на PR-кривой при случайном отборе объектов?", "a": ["0,97", "0,50", "0,03", "0,30"], "ok": 2, "why": "В случайной группе ожидается та же доля положительного класса, что и во всей выборке. Значение 0,5 — ориентир для случайного ROC-AUC.", "hint": "При случайном отборе доля класса 1 в среднем не меняется.", "id": 5}, {"t": 8, "q": "Все исходные признаки доступны при прогнозе. Какой шаг до разбиения на фолды создаст утечку данных?", "a": ["Перевести рост из метров в сантиметры", "Взять логарифм положительной цены", "Заполнить пропуски медианой по всей выборке", "Вычислить площадь по длине и ширине каждой комнаты"], "ok": 2, "why": "На общую медиану влияют и будущие проверочные объекты. В каждом фолде медиану нужно вычислять только на обучающей части и применять к обеим частям.", "hint": "Какая операция использует сведения из других строк?", "id": 6}, {"t": 8, "q": "У каждого пациента по пять снимков. Нужно проверить качество на новых пациентах. Как разделить снимки, чтобы один человек не попал и в обучение, и в проверку?", "a": ["Случайно перемешать все снимки", "Оставить по одному снимку каждого пациента для проверки", "Сохранить доли диагнозов в каждом фолде", "Применить GroupKFold с группами по ID пациента"], "ok": 3, "why": "GroupKFold переносит все снимки одного пациента в проверочную часть вместе. Сохранение долей диагнозов само по себе этого не гарантирует.", "hint": "Подумай, какую единицу наблюдения нужно целиком отложить для проверки.", "id": 7}, {"t": 9, "q": "Глубокое дерево ошибается на 1% обучающих и 24% проверочных объектов. Обе выборки из одного источника. Какой диагноз наиболее вероятен и что стоит попробовать?", "a": ["Переобучение, ограничить глубину", "Недообучение, увеличить глубину", "Переобучение, уменьшить размер обучающей выборки", "Недообучение, добавить признаки"], "ok": 0, "why": "Разрыв составляет 23 процентных пункта. Дерево почти запомнило обучение, а на новых данных ошибается гораздо чаще. Ограничение глубины обычно снижает разброс.", "hint": "Сравни две ошибки. При недообучении модель плохо справляется даже со знакомыми объектами.", "id": 8}, {"t": 9, "q": "В одной точке истинное значение функции равно 7, средний прогноз моделей равен 5, дисперсия прогнозов равна 1,5, а дисперсия шума равна 0,5. Какова ожидаемая MSE?", "a": ["4", "6", "5,5", "2"], "ok": 1, "why": "Смещение равно 5 − 7 = −2. Складываем квадрат смещения, разброс и шум, получаем (−2)² + 1,5 + 0,5 = 6.", "hint": "Две дисперсии уже даны. Вспомни, как в формулу входит смещение.", "id": 9}, {"t": 8, "q": "При проверке LOO по двум оставшимся точкам каждый раз проводят прямую. При x = 1, 2, 3 значения y равны 1, 4, 5 соответственно. Чему равна средняя квадратичная ошибка LOO?", "a": ["3", "9", "1", "5/3"], "ok": 0, "why": "По очереди исключаем первую, вторую и третью точки. Прямые y = x + 2, y = 2x − 1 и y = 3x − 2 дают прогнозы 3, 3 и 7 для исключённых точек. MSE = (4 + 1 + 4) / 3 = 3.", "hint": "Для средней точки прогноз лежит ровно посередине между двумя крайними значениями y. Повтори проверку для обеих крайних точек.", "id": 10}, {"t": 6, "q": "Из 200 признаков хочется оставить только часть. Какой метод помогает отбирать признаки за счёт штрафа за сумму модулей весов?", "a": ["Lasso", "Ridge", "Обычный метод наименьших квадратов", "Ранняя остановка"], "ok": 0, "why": "Lasso использует штраф L1 и может обнулить часть весов. Признак с нулевым весом перестаёт влиять на прогноз.", "hint": "Вспомни рисунок с кругом и ромбом. Где у допустимой области есть углы на осях?", "id": 11}, {"t": 6, "q": "Два веса равны −2 и 4. Для Ridge здесь взяли штраф λΣwᵢ² без деления на 2. Сколько он добавит к ошибке при λ = 0,5?", "a": ["3", "6", "10", "20"], "ok": 2, "why": "В указанной записи получаем 0,5 × ((−2)² + 4²) = 10. Если в условии взять (λ/2)Σwᵢ², ответ был бы 5. Смотри на коэффициент в задаче.", "hint": "Вспомни, чем отличаются штрафы L1 и L2. Учти множитель λ.", "id": 12}, {"t": 10, "q": "Четыре дерева регрессии дали для объекта прогнозы 2, 7, 11 и 4 по порядку. Объект попал в обучающие выборки первого и третьего деревьев. Чему равен его OOB-прогноз?", "a": ["6", "6,5", "7", "5,5"], "ok": 3, "why": "Второе и четвёртое деревья не видели этот объект при обучении. Усредняем только их ответы и получаем (7 + 4) / 2 = 5,5.", "hint": "Для каждого дерева реши, можно ли считать этот объект проверочным.", "id": 13}, {"t": 10, "q": "И бэггинг, и случайный лес обучают деревья на бутстрэп-выборках. Что дополнительно делает классический случайный лес?", "a": ["Обучает следующее дерево на ошибках предыдущих", "Использует только деревья глубины 1", "Ищет разбиение по случайной части признаков в каждом узле", "Заменяет усреднение прогнозов выбором одного лучшего дерева"], "ok": 2, "why": "В каждом узле лес ограничивает набор признаков, среди которых дерево ищет лучший порог. Деревья становятся менее похожими, и усреднение сильнее снижает разброс.", "hint": "Подумай, как помешать всем деревьям снова и снова выбирать один и тот же сильный признак.", "id": 14}, {"t": 10, "q": "В градиентном бустинге текущий прогноз равен 12. Новое дерево предсказывает поправку −5, шаг равен 0,2. Каким станет прогноз?", "a": ["7", "11", "13", "−1"], "ok": 1, "why": "К текущему прогнозу прибавляем поправку с учётом шага. Получаем 12 + 0,2 × (−5) = 11.", "hint": "Сначала найди величину изменения прогноза. Сохрани знак поправки.", "id": 15}, {"t": 11, "q": "На прямой отмечены точки 1, 3, 6, 9 и 12. Начальные центры K-means равны 0 и 10. Какими станут центры после первого распределения точек и пересчёта?", "a": ["2 и 9", "1 и 12", "2 и 10", "3 и 9"], "ok": 0, "why": "Граница между начальными центрами проходит через 5. Слева среднее равно (1 + 3) / 2 = 2, справа оно равно (6 + 9 + 12) / 3 = 9.", "hint": "Сначала найди середину между начальными центрами. Затем вычисли среднее в каждой группе.", "id": 16}, {"t": 11, "q": "Для 30 разных точек перебрали все K от 1 до 30 и выбрали K с наименьшей инерцией K-means. Почему такой выбор бесполезен?", "a": ["Инерция не зависит от числа кластеров", "Инерция всегда минимальна при K = 1", "При K = 30 каждая точка может стать своим центром и дать нулевую инерцию", "Инерцию можно вычислить только при известных метках классов"], "ok": 2, "why": "Инерция складывается из квадратов расстояний до своих центров. Если в каждом кластере одна точка, все расстояния нулевые. Для выбора K можно изучить изгиб графика инерции или сравнить средний силуэт.", "hint": "Рассмотри крайний случай, когда центров столько же, сколько объектов.", "id": 17}, {"t": 5, "q": "Модель должна выдавать одно и то же число для всех объектов. Истинные значения равны 1, 3 и 17. Какой прогноз минимизирует MSE, а какой — MAE?", "a": ["MSE — 7, MAE — 3", "MSE — 3, MAE — 7", "Обе метрики — 7", "Обе метрики — 3"], "ok": 0, "why": "Для MSE берём среднее (1 + 3 + 17) / 3 = 7. Для MAE нужна медиана, то есть число в середине упорядоченного ряда. Здесь это 3.", "hint": "Найди среднее и медиану. Подумай, какой штраф сильнее реагирует на далёкое значение 17.", "id": 18}, {"t": 5, "q": "В регрессии ошибки независимы и одинаково распределены по Лапласу с центром 0 и фиксированным масштабом. Какую функцию потерь даёт метод максимума правдоподобия с точностью до констант?", "a": ["MSE", "Log-loss", "Hinge loss", "MAE"], "ok": 3, "why": "Плотность шума Лапласа пропорциональна exp(−|ошибка| / b). После взятия отрицательного логарифма остаётся сумма модулей ошибок с постоянным множителем, поэтому минимум совпадает с минимумом MAE.", "hint": "Вспомни, что стоит в показателе экспоненты у распределения Лапласа и что останется после логарифма.", "id": 19}, {"t": 5, "q": "Два независимых объекта имеют метки 1 и 0 соответственно. Модель оценила вероятность класса 1 для первого объекта в 0,8, для второго в 0,3. Чему равно правдоподобие наблюдаемых меток до логарифмирования?", "a": ["0,24", "0,14", "0,56", "0,75"], "ok": 2, "why": "Для первой метки вероятность равна 0,8, для второй нужна вероятность класса 0, то есть 1 − 0,3 = 0,7. Для независимых объектов перемножаем их и получаем 0,8 × 0,7 = 0,56.", "hint": "Сначала выпиши для каждого объекта вероятность именно той метки, которую наблюдали.", "id": 20}, {"t": 2, "q": "Минимизируем L(w) = w². Сейчас w = −3, скорость обучения η = 0,25. Чему станет равен w после одного шага градиентного спуска?", "a": ["−1,5", "−4,5", "−2,25", "1,5"], "ok": 0, "why": "Производная L′(w) = 2w, при w = −3 она равна −6. Новый вес равен −3 − 0,25 × (−6) = −1,5.", "hint": "Найди производную в текущей точке. Для проверки представь, в какую сторону нужно сдвинуться к минимуму.", "id": 21}, {"t": 2, "q": "В обучающей выборке 640 объектов. За одну эпоху их перемешивают и проходят по одному разу, обновляя веса после каждой группы из 32 объектов. Как называется такой спуск и сколько будет обновлений за эпоху?", "a": ["Полный спуск, 1 обновление", "Пообъектный SGD, 640 обновлений", "Mini-batch, 32 обновления", "Mini-batch, 20 обновлений"], "ok": 3, "why": "Градиент считают по небольшой группе объектов, это mini-batch. За эпоху пройдут 640 / 32 = 20 групп, каждая даст одно обновление.", "hint": "Различай размер одной группы и количество групп за полный проход.", "id": 22}, {"t": 3, "q": "У логистической регрессии с log-loss нашли локальный минимум функции потерь по весам. Что гарантирует выпуклость этой функции?", "a": ["Минимум обязательно единственный", "Это также глобальный минимум", "На новых данных ошибок не будет", "Любой шаг спуска уменьшит потери"], "ok": 1, "why": "У выпуклой функции любой локальный минимум глобален. Несколько наборов весов могут давать одно и то же минимальное значение, а качество на новых данных нужно проверять отдельно.", "hint": "Вспомни форму чаши с плоским дном. Может ли у неё быть отдельная впадина глубже?", "id": 23}, {"t": 4, "q": "В логистической регрессии z = wx + b и p = σ(z). Какова производная бинарной log-loss по z для одного объекта с меткой y ∈ {0, 1}?", "a": ["p(1 − p)", "p − y", "y − p", "(p − y)x"], "ok": 1, "why": "По правилу цепочки ∂ℓ/∂z = [−y/p + (1 − y)/(1 − p)] × p(1 − p) = p − y. Множитель x появится при переходе к производной по w.", "hint": "При y = 1 рост z приближает вероятность к единице. Проверь, какой знак должна иметь производная потерь.", "id": 24}, {"t": 4, "q": "Для одного объекта x = 2, y = 1. В логистической регрессии w = 1, b = −2, поэтому p = 0,5. К log-loss добавили штраф λw²/2 с λ = 0,2. Каким станет w после шага спуска с η = 0,1?", "a": ["1,10", "0,92", "1,08", "1,12"], "ok": 2, "why": "Градиент по весу равен (p − y)x + λw = (0,5 − 1) × 2 + 0,2 × 1 = −0,8. Новый вес равен 1 − 0,1 × (−0,8) = 1,08.", "hint": "Сначала сложи производные ошибки и штрафа. Скорость обучения применяй ко всей сумме.", "id": 25}, {"t": 7, "q": "В SVM истинная метка равна +1. Модель дала оценку −0,4 до взятия знака. Чему равна hinge loss?", "a": ["0", "0,6", "0,4", "1,4"], "ok": 3, "why": "Отступ M = (+1) × (−0,4) = −0,4. Знак неверный, поэтому штраф больше единицы. Получаем max(0, 1 − (−0,4)) = 1,4.", "hint": "Сначала умножь метку на оценку. Затем сравни полученный отступ с единицей.", "id": 26}, {"t": 7, "q": "В SVM с RBF-ядром увеличили γ, оставив C прежним. Что происходит с влиянием каждой обучающей точки?", "a": ["Оно распространяется дальше", "Оно одинаково на любом расстоянии", "Меняется только цена ошибок", "Оно сосредоточено ближе к точке"], "ok": 3, "why": "Для расстояния d значение ядра равно exp(−γd²). При большем γ сходство быстрее убывает с расстоянием, и граница может стать более извилистой.", "hint": "Подставь d = 1 и сравни значения экспоненты при двух разных γ.", "id": 27}], "mock": [{"t": 1, "q": "Из 12 настоящих «плюсов» нашли 9. Всего предсказали 15 «плюсов». Чему равен recall?", "a": ["0,60", "0,75", "0,80", "0,90"], "ok": 1, "why": "Recall делит на реальные плюсы. 9/12 = 0,75. Ловушка 9/15 = 0,60 даёт precision.", "hint": "", "id": 28}, {"t": 1, "q": "Плюсы получили оценки 0,8 и 0,5. Минусы — 0,6 и 0,5. Чему равен ROC-AUC?", "a": ["0,50", "0,75", "0,875", "0,625"], "ok": 3, "why": "Первый плюс выигрывает обе пары. Второй даёт проигрыш и ничью. Получаем (2 + 0,5) / 4 = 0,625.", "hint": "", "id": 29}, {"t": 8, "q": "Что допустимо сделать до разбиения данных? Все указанные исходные признаки доступны.", "a": ["Разделить цену на площадь в строке", "Обучить PCA на всех строках", "Заполнить пропуски общим средним", "Отобрать признаки по всем меткам"], "ok": 0, "why": "Цена за метр зависит только от этой строки. Остальные операции используют будущую проверочную часть.", "hint": "", "id": 30}, {"t": 9, "q": "Ошибка глубокого дерева на train равна 1%, на val — 27%. Какой шаг разумнее?", "a": ["Увеличить глубину", "Убрать ограничения дерева", "Ограничить глубину", "Сократить train вдвое"], "ok": 2, "why": "Модель почти выучила train, но на val сильно хуже. Это признак переобучения. Ограничение глубины обычно снижает разброс.", "hint": "", "id": 31}, {"t": 6, "q": "Какой метод может занулять веса благодаря штрафу за сумму их модулей?", "a": ["Ridge", "Lasso", "K-means", "Бэггинг"], "ok": 1, "why": "Сумма модулей означает L1 и Lasso. У L2 и Ridge в штрафе стоят квадраты.", "hint": "", "id": 32}, {"t": 5, "q": "На трёх объектах ответы 2, 5, 23. Какой постоянный прогноз минимизирует MAE?", "a": ["5", "10", "15", "23"], "ok": 0, "why": "Для MAE оптимальна медиана, середина ряда — 5. Для MSE выбрали бы среднее (2 + 5 + 23) / 3 = 10.", "hint": "", "id": 33}, {"t": 2, "q": "L(w) = w². Начинаем с w = 4. Шаг η = 0,25. Чему равен w после одного обновления?", "a": ["3", "6", "1", "2"], "ok": 3, "why": "Производная равна 2w = 8. Вычитаем шаг, умноженный на градиент. 4 − 0,25 × 8 = 2.", "hint": "", "id": 34}, {"t": 4, "q": "В логистической регрессии x = 3, y = 1, p = 0,2. Чему равен градиент log-loss по весу без штрафа?", "a": ["−0,8", "2,4", "−2,4", "0,6"], "ok": 2, "why": "По весу нужен множитель x. Получаем (p − y)x = (0,2 − 1) × 3 = −2,4. Число −0,8 было бы верно для b.", "hint": "", "id": 35}, {"t": 7, "q": "Для SVM известен отступ M = 0,25. Чему равна hinge loss?", "a": ["0", "0,75", "0,25", "1,25"], "ok": 1, "why": "Hinge = max(0, 1 − M) = 0,75. При 0 < M < 1 правильный ответ всё ещё штрафуется.", "hint": "", "id": 36}, {"t": 10, "q": "Какой алгоритм последовательно прибавляет модели, обученные на антиградиенте потерь?", "a": ["Случайный лес", "Бэггинг", "Градиентный бустинг", "K-means"], "ok": 2, "why": "Новое дерево бустинга исправляет текущий прогноз. В бэггинге и лесу деревья можно обучать независимо.", "hint": "", "id": 37}, {"t": 11, "q": "Даны точки 1, 5, 9, 13 и центры 2 и 10. Какими станут центры K-means после одной итерации?", "a": ["3 и 11", "2 и 10", "5 и 9", "1 и 13"], "ok": 0, "why": "Граница проходит через 6. Берём средние по группам {1, 5} и {9, 13}. Получаем 3 и 11.", "hint": "", "id": 38}, {"t": 3, "q": "Что обязательно верно для выпуклой функции потерь по весам?", "a": ["Любой шаг спуска уменьшит ошибку", "Минимум единственный", "Переобучение невозможно", "Локальный минимум глобален"], "ok": 3, "why": "Выпуклость исключает плохие локальные минимумы. Она не гарантирует единственность решения или качество на новых данных.", "hint": "", "id": 39}]};
+const items=[...bank.practice,...bank.mock], letters='АБВГ';
+const labels=['Метрики','Градиентный спуск','Выпуклость','Логрегрессия','Функции потерь','Регуляризация','SVM и ядра','Валидация','Смещение и разброс','Ансамбли','Кластеризация'];
+const page=[1,3,3,3,4,3,4,2,2,4,4],orig=['1–5','5–6','6–7','7–8','8–10','10–12','12–15','15–18','18–21','22–25','25–27'];
+const names=['Метрики и ROC-AUC','Ошибки и штрафы','Ансамбли и потери','Градиент и SVM','Пробный тест','Повторить ошибки'];
+const spans=['с. 1','с. 2–3','с. 4','с. 3–4','12 вопросов','ошибки и догадки'];
+const ranges=[[0,6],[6,13],[13,21],[21,28],[28,40]],base=ranges.map(([a,b])=>Array.from({length:b-a},(_,j)=>j+a));
+const fresh=ids=>({ids,idx:0,answers:{},marks:{},hints:{},finished:false,order:{}});
+let s={at:0,modules:[...base.map(fresh),fresh([])]},key='mmad-quiz-2026-r3';
+const $=q=>document.querySelector(q);
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const get=()=>s.modules[s.at];
+const tally=m=>m.ids.filter(i=>m.answers[i]===items[i].ok).length;
+const marked=(m,i)=>!!(m.marks[i]||m.hints[i]||(m.answers[i]!==undefined&&m.answers[i]!==items[i].ok));
+const recall=()=>s.modules.slice(0,5).flatMap((m,j)=>j===4&&!m.finished?[]:m.ids.filter(i=>marked(m,i)));
+try{const prev=JSON.parse(localStorage.getItem(key));if(prev?.modules?.length===6)s=prev}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s));$('#save').textContent='Прогресс сохранён в этом браузере. Работает без интернета.'}
+ catch{$('#save').textContent='Прогресс хранится до закрытия страницы. Работает без интернета.'}
+}
+function change(i){
+ if(i===5&&(!get().finished||s.at!==5)){
+  const list=recall();
+  if(s.modules[5].ids.join()!==list.join())s.modules[5]=fresh(list);
+ }
+ s.at=i;render(true)
+}
+function menu(){
+ const n=recall().length;
+ $('nav').innerHTML=names.map((name,j)=>{
+  const m=s.modules[j],a=Object.keys(m.answers).length;
+  return (j===4?'<hr>':'')+'<button class="tab '+(s.at===j?'on ':'')+(m.finished?'done':'')+'" data-mod="'+j+'"><i>'+(m.finished?'✓':j===5?'↺':j+1)+'</i><span>'+name+'<small>'+(j===5?'15 мин · к повтору '+n:(j===4?'20':'25')+' мин · '+(j===4?'':spans[j]+' · ')+(m.finished?tally(m)+' из '+m.ids.length+' верно':a+' / '+m.ids.length))+'</small></span></button>';
+ }).join('');
+ document.querySelectorAll('[data-mod]').forEach(x=>x.onclick=()=>change(+x.dataset.mod));
+ $('select').innerHTML=names.map((t,i)=>'<option value="'+i+'" '+(i===s.at?'selected':'')+'>'+(i+1)+'. '+t+' · '+(i===4?20:i===5?15:25)+' мин'+(i===5?' ('+n+')':'')+'</option>').join('');
+ $('select').onchange=e=>change(+e.target.value)
+}
+function retry(ids){s.modules[s.at]=fresh(ids);render(true)}
+function redo(){
+ const ids=recall();s.modules[5]=fresh(ids);s.at=5;render(true)
+}
+function report(m){
+ const right=tally(m),wrong=m.ids.filter(i=>marked(m,i));
+ const next=s.at<4?'Дальше →':s.at===4?'К повторению →':'К началу';
+ const topics=[...new Set(wrong.map(i=>items[i].t))].map(t=>labels[t-1]+' (с. '+page[t-1]+')');
+ const card=$('#card');
+ card.innerHTML='<div class="meta"><b>'+names[s.at]+'</b><small>Результат</small></div><div class="big">'+right+' из '+m.ids.length+' верно</div>'+
+ (topics.length?'<p>Повтори в конспекте → '+topics.join(', ')+'.</p>':'<p>Все ответы верны. Попробуй без подсказки объяснить два из них.</p>')+
+ '<div class="bottom"><button class="btn" id="go">'+next+'</button><button class="link" id="retry">Пройти заново</button></div>'+
+ (s.at===5&&wrong.length?'<button class="link" id="again">Только трудные из этого повтора ('+wrong.length+')</button>':'')+
+ m.ids.map(i=>{
+   const t=items[i],a=m.answers[i],correct=a===t.ok;
+   return '<div class="review"><span class="result '+(correct?'':'badtext')+'">'+(correct?'Верно':'Ошибка')+(m.marks[i]?' · была догадка':'')+(m.hints[i]?' · с подсказкой':'')+' · '+labels[t.t-1]+' · методичка, с. '+orig[t.t-1]+'</span><h3>'+esc(t.q)+'</h3>'+(correct?'':'<p>Твой ответ — '+esc(t.a[a])+'</p>')+'<p><b>Верно — '+esc(t.a[t.ok])+'</b></p><p>'+esc(t.why)+'</p></div>'
+ }).join('');
+ $('#retry').onclick=()=>retry(m.ids);$('#go').onclick=()=>s.at===4?redo():change((s.at+1)%6);
+ if($('#again'))$('#again').onclick=()=>retry(wrong);
+}
+function options(m,id){
+ if(!m.order[id]){
+  let a=[0,1,2,3];
+  if(s.at===5)for(let k=3;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}
+  m.order[id]=a;
+ }
+ return m.order[id]
+}
+function render(up=false){
+ menu();let m=get(),card=$('#card'),n=m.ids.length,mock=s.at===4;
+ $('#sim').hidden=mock&&!m.finished;
+ if(up)window.scrollTo(0,0);
+ if(!n){card.innerHTML='<h1>Пока нечего повторять</h1><p>Здесь появятся вопросы с ошибкой, подсказкой или пометкой «Сомневаюсь». В пробном тесте нужно сначала ответить на все вопросы.</p><div class="bottom"><button id="go" class="btn">К тренировке</button></div>';$('#go').onclick=()=>change(0);save();return}
+ if(m.finished){report(m);save();return}
+ const id=m.ids[m.idx],t=items[id],a=m.answers[id],seen=a!==undefined,locked=!mock&&seen;
+ const track=m.ids.map((i,j)=>'<i class="tick '+(m.answers[i]!==undefined?(mock?'active':m.answers[i]===items[i].ok?'yes':'no'):j===m.idx?'active':'')+'"></i>').join('');
+ card.innerHTML='<div class="meta"><b>'+(mock?'Пробный тест · 20 минут':labels[t.t-1])+'</b><span>Вопрос '+(m.idx+1)+' из '+n+'</span></div><div class="track">'+track+'</div>'+
+ '<h1>'+esc(t.q)+'</h1><div id="choices">'+options(m,id).map((v,j)=>'<button data-answer="'+v+'" class="opt '+(locked?(v===t.ok?'right':v===a?'wrong':''):v===a?'chosen':'')+'" '+(locked?'disabled':'')+'><i>'+(locked&&v===t.ok?'✓':locked&&v===a?'×':letters[j])+'</i><span>'+esc(t.a[v])+'</span></button>').join('')+'</div>'+
+ '<div class="meta"><label class="doubt"><input id="mark" type="checkbox" '+(m.marks[id]?'checked':'')+'>Сомневаюсь</label>'+
+ (!mock&&!locked&&t.hint?'<button class="link" id="hint">Подсказка</button>':mock?'<small>Один ответ</small>':'')+'</div>'+
+ (locked?'<div role="status" class="feedback '+(a===t.ok?'':'bad')+'"><b>'+(a===t.ok?'Верно':'Разберём ошибку')+'</b>'+esc(t.why)+'</div>':m.hints[id]?'<div class="feedback hint">'+esc(t.hint)+'</div>':'')+
+ '<div class="bottom">'+(m.idx?'<button class="link" id="back">← Назад</button>':'<span class="quiet">'+(mock?'Ответы в конце':'Выбери один ответ')+'</span>')+
+ '<button class="btn" id="next" '+(seen?'':'disabled')+'>'+(m.idx===n-1?'К результатам':'Дальше →')+'</button></div>'+
+ (mock?'<p class="quiet" style="margin-top:16px">Можно вернуться и изменить ответ до завершения теста. Время засеки самостоятельно.</p>':'<footer>Конспект, с. '+page[t.t-1]+'　/　Методичка, с. '+orig[t.t-1]+'</footer>');
+ card.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{m.answers[id]=+btn.dataset.answer;render();if(!mock&&innerWidth<700)$('#next').scrollIntoView({block:'nearest'})});
+ $('#mark').onchange=e=>{m.marks[id]=e.target.checked;save();menu()};
+ if($('#hint'))$('#hint').onclick=()=>{m.hints[id]=true;render()};
+ if($('#back'))$('#back').onclick=()=>{m.idx--;render(true)};
+ $('#next').onclick=()=>{if(!seen)return;if(m.idx===n-1)m.finished=true;else m.idx++;render(true)};
+ save()
+}
+function slider(){
+ const c=+$('#sim input').value,points=[[95,1],[80,0],[70,1],[55,0],[40,1],[20,0]];
+ let tp=0,fp=0;
+ const num=x=>x.toFixed(2).replace('.',',');
+ $('#th').textContent=num(c/100);
+ $('#scores').innerHTML=points.map(([v,y])=>{
+  const hit=v>=c;if(hit){if(y)tp++;else fp++}
+  return '<div class="score '+(hit?(y?'pos':'falsep'):'')+'"><strong>'+num(v/100)+'</strong>'+(y?'+':'−')+'<br>'+(hit?(y?'TP':'FP'):y?'FN':'TN')+'</div>';
+ }).join('');
+ $('#measures').innerHTML='Precision = '+(tp+fp?tp+' / '+(tp+fp)+' = <b>'+num(tp/(tp+fp))+'</b>':'не определена, нет предсказанных плюсов')+'<br>Recall = '+tp+' / 3 = <b>'+num(tp/3)+'</b>　 ·　FPR = '+fp+' / 3 = <b>'+num(fp/3)+'</b>';
+}
+$('#sim input').oninput=slider;slider();render();
+</script></body></html>
